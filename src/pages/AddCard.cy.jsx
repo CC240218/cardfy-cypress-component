@@ -81,6 +81,13 @@ describe('<AddCard />', () => {
     cy.submitButton();
     cy.alertErrorText('CVV deve ter 3 ou 4 dígitos')
 
+  });
+
+  it('validar alerta de obrigatoriedade na escolha do banco', () => {
+    cy.typeAllInputs({...dataCard, bank: null});
+    cy.submitButton();
+    cy.alertErrorText('Selecione um banco')
+
   })
 
 

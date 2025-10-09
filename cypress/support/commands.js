@@ -28,15 +28,15 @@
 
 Cypress.Commands.add('alertErrorText', (expectText) => {
     cy.contains(`.alert-error`, expectText)
-    .should('be.visible');
-}); 
+        .should('be.visible');
+});
 
-Cypress.Commands.add('typeInputs', (value ,textImputs) => {
+Cypress.Commands.add('typeInputs', (value, textImputs) => {
     cy.get(`[data-cy="${value}"]`).type(textImputs)
 });
 
 Cypress.Commands.add('clickButton', (labelBanck) => {
-    cy.contains('button',labelBanck).click();
+    cy.contains('button', labelBanck).click();
 
 });
 
@@ -46,14 +46,23 @@ Cypress.Commands.add('submitButton', () => {
 
 Cypress.Commands.add('msg_successSubmit', (textMsg) => {
     cy.get('.msg-success')
-    .should('be.visible')
-    .and('have.text',textMsg );
+        .should('be.visible')
+        .and('have.text', textMsg);
 });
 
-Cypress.Commands.add('typeAllInputs', (dataCard) =>{
-    cy.typeInputs('number', dataCard.number);
-    cy.typeInputs('holderName', dataCard.holderName);
-    cy.typeInputs('expirationDate', dataCard.expirationDate);
-    cy.typeInputs('cvv', dataCard.cvv);
-    cy.clickButton(dataCard.bank);
+Cypress.Commands.add('typeAllInputs', (dataCard) => {
+    if (dataCard.bank == null) {
+        cy.typeInputs('number', dataCard.number);
+        cy.typeInputs('holderName', dataCard.holderName);
+        cy.typeInputs('expirationDate', dataCard.expirationDate);
+        cy.typeInputs('cvv', dataCard.cvv);
+
+    } else {
+        cy.typeInputs('number', dataCard.number);
+        cy.typeInputs('holderName', dataCard.holderName);
+        cy.typeInputs('expirationDate', dataCard.expirationDate);
+        cy.typeInputs('cvv', dataCard.cvv);
+        cy.clickButton(dataCard.bank);
+    }
+
 })
